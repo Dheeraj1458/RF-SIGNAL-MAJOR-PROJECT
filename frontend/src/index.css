@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Scientific research interface - design tokens.
+ * Light: white surfaces, navy / professional-blue accents, light grey panels, hairline borders.
+ * Dark : deep navy surfaces with the same hierarchy.
+ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 13%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 13%;
+    --primary: 216 70% 30%;          /* navy  #174080 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 95%;
+    --secondary-foreground: 216 50% 22%;
+    --muted: 214 30% 97%;            /* light grey panel */
+    --muted-foreground: 215 16% 42%;
+    --accent: 214 85% 95%;           /* pale blue hover */
+    --accent-foreground: 216 70% 30%;
+    --destructive: 0 70% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 88%;
+    --input: 214 20% 84%;
+    --ring: 214 84% 46%;
+    --radius: 0.5rem;
+
+    --sidebar: 214 30% 98%;
+    --sidebar-foreground: 216 25% 30%;
+    --sidebar-border: 214 20% 89%;
+    --sidebar-accent: 214 70% 94%;
+
+    --success: 145 63% 34%;
+    --warning: 34 90% 40%;
+    --signal: 214 84% 46%;           /* professional blue #2563eb */
+    --pending: 214 15% 78%;
+  }
+
+  .dark {
+    --background: 222 42% 7%;
+    --foreground: 214 30% 92%;
+    --card: 222 38% 10%;
+    --card-foreground: 214 30% 92%;
+    --popover: 222 38% 11%;
+    --popover-foreground: 214 30% 92%;
+    --primary: 213 90% 66%;
+    --primary-foreground: 222 47% 9%;
+    --secondary: 220 30% 15%;
+    --secondary-foreground: 214 30% 88%;
+    --muted: 222 32% 13%;
+    --muted-foreground: 215 16% 62%;
+    --accent: 217 45% 18%;
+    --accent-foreground: 213 90% 76%;
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 26% 19%;
+    --input: 220 26% 22%;
+    --ring: 213 90% 62%;
+
+    --sidebar: 222 40% 8.5%;
+    --sidebar-foreground: 214 20% 72%;
+    --sidebar-border: 220 26% 15%;
+    --sidebar-accent: 217 45% 16%;
+
+    --success: 145 58% 46%;
+    --warning: 38 92% 56%;
+    --signal: 213 90% 62%;
+    --pending: 220 15% 32%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    background: hsl(var(--signal) / 0.2);
+  }
+}
+
+@layer components {
+  /* Section label used across pages: small, tracked, muted */
+  .eyebrow {
+    @apply font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+@layer utilities {
+  @keyframes pipeline-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(var(--signal) / 0.45); }
+    50%      { box-shadow: 0 0 0 7px hsl(var(--signal) / 0); }
+  }
+  .animate-pipeline-pulse {
+    animation: pipeline-pulse 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pipeline-pulse { animation: none; }
+  }
+}

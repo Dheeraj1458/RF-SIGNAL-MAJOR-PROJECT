@@ -1,0 +1,54 @@
+# --- environment files: keep only the templates ---------------------------------
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- local data / artifacts (large or machine-specific) -----------------------
+backend/storage/*.db
+backend/storage/*.db-*
+backend/storage/datasets/*
+!backend/storage/datasets/.gitkeep
+backend/storage/models/*
+!backend/storage/models/.gitkeep
+backend/storage/processed/
+backend/storage/samples/
+backend/storage/uploads/
+*.tar.bz2
+*.part
+*.keras
+*.h5
+*.ckpt
+# exported reports / run downloads saved into the repo by accident
+run_*.json
+run_*.csv
+model_*_report.md
+model_*_report.json
+prediction_history.csv
+
+# --- Node / frontend -----------------------------------------------------------
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- OS / editor ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
